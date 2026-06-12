@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>American Literature Reflection Portfolio</title>
+  <meta name="description" content="An end-of-year reflection portfolio covering six American literary movements from Early Native American Literature through Realism, with personal reflections on what was learned and why it matters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Custom Properties ─────────────────────────────── */
+    :root {
+      --bg: #faf6ef;
+      --bg2: #f2e8d7;
+      --bg3: #e8dcc5;
+      --card: #ffffff;
+      --card-hover: #fffdf8;
+      --gold: #9c6b1f;
+      --gold-light: #b8842f;
+      --gold-dim: rgba(156,107,31,0.09);
+      --rust: #b8552a;
+      --ink: #33291f;
+      --ink-dim: rgba(51,41,31,0.68);
+      --muted: #9c8a76;
+      --border: rgba(156,107,31,0.22);
+      --shadow: 0 12px 36px rgba(120,90,40,0.10);
+      --radius: 12px;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+
+      /* Movement accent colors */
+      --c-native: #a3702f;
+      --c-colonial: #3f6694;
+      --c-revolution: #b1452f;
+      --c-transcend: #3f7d50;
+      --c-gothic: #7a4f9e;
+      --c-realism: #9c6b1f;
+    }
+
+    /* ─── Reset & Base ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--gold-light); color: #fff; }
+
+    /* ─── Scroll Progress Bar ──────────────────────────── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ─── Navigation ────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 3px; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250,246,239,0);
+      backdrop-filter: blur(0px);
+      transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(250,246,239,0.88);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--ink); font-style: italic; font-weight: 400; }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--ink-dim);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border: none;
+      background: none;
+    }
+    .nav-burger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* ─── Hero ──────────────────────────────────────────── */
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(156,107,31,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 20% 80%, rgba(63,102,148,0.06) 0%, transparent 60%),
+        linear-gradient(180deg, #fdfbf6 0%, #f5eee0 60%, #faf6ef 100%);
+    }
+
+    /* Decorative floating elements */
+    .hero-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-deco::before,
+    .hero-deco::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.10;
+    }
+    .hero-deco::before {
+      width: 600px; height: 600px;
+      background: var(--gold-light);
+      top: -200px; right: -100px;
+    }
+    .hero-deco::after {
+      width: 400px; height: 400px;
+      background: #3f6694;
+      bottom: -100px; left: -100px;
+    }
+
+    /* Decorative lines */
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-lines svg {
+      width: 100%; height: 100%;
+      opacity: 0.07;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 2rem;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+      color: var(--ink-dim);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.9s forwards;
+    }
+    .hero-divider span {
+      display: block;
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .hero-divider span:last-child {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .hero-divider-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 1.0s forwards;
+    }
+    .hero-meta-item {
+      text-align: center;
+    }
+    .hero-meta-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: block;
+      line-height: 1;
+    }
+    .hero-meta-item .label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.6s forwards;
+      cursor: pointer;
+    }
+    .scroll-indicator span {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scroll-mouse {
+      width: 22px; height: 36px;
+      border: 1.5px solid var(--muted);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-mouse::after {
+      content: '';
+      display: block;
+      width: 3px; height: 7px;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: scrollBounce 2s infinite;
+    }
+
+    /* ─── Section Base Styles ───────────────────────────── */
+    section {
+      padding: 7rem 2rem;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 32px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .section-lead {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--ink-dim);
+      max-width: 640px;
+      margin-bottom: 3rem;
+    }
+
+    /* Section separator */
+    .section-sep {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ─── Fade-in Animations ────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── Introduction Section ──────────────────────────── */
+    #about {
+      background: var(--bg2);
+    }
+    #about::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-quote {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-quote::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: var(--gold);
+      opacity: 0.12;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .about-quote blockquote {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--ink);
+      position: relative;
+    }
+    .about-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-style: normal;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .about-text p {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ink-dim);
+      margin-bottom: 1.2rem;
+      line-height: 1.75;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── Flip Cards (Reflections & Choices) ────────────── */
+    .flip-card {
+      perspective: 1800px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    .flip-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .flip-back-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .flip-btn {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .flip-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .flip-btn svg { flex-shrink: 0; }
+
+    /* ─── Reflections Section ───────────────────────────── */
+    #reflections {
+      background: var(--bg);
+    }
+
+    .reflections-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .rc-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--gold);
+      opacity: 0.18;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      flex-shrink: 0;
+    }
+    .rc-question {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .rc-answer {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--ink-dim);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .rc-answer p + p { margin-top: 0.9rem; }
+
+    /* ─── Choice Questions Section ──────────────────────── */
+    #choices {
+      background: var(--bg2);
+    }
+    #choices::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .choice-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1.25rem;
+      align-self: flex-start;
+      flex-shrink: 0;
+    }
+    .choice-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .choice-a {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--ink-dim);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .choice-a p + p { margin-top: 0.9rem; }
+
+    .choice-card-accent {
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+
+    /* ─── Timeline Section ──────────────────────────────── */
+    #timeline {
+      background: var(--bg);
+      padding-bottom: 4rem;
+    }
+    #timeline::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .timeline-wrapper {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    /* Central axis line */
+    .timeline-axis {
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, var(--border) 5%, var(--border) 95%, transparent);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    /* Node */
+    .timeline-node {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+      z-index: 3;
+    }
+    .timeline-dot:hover,
+    .timeline-item.open .timeline-dot {
+      transform: scale(1.15);
+    }
+    .timeline-dot svg { width: 18px; height: 18px; }
+
+    /* Cards left/right */
+    .timeline-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+    .timeline-card:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item:nth-child(even) .tc-left { display: block; }
+    .timeline-item:nth-child(even) .tc-right { visibility: hidden; }
+    .timeline-item:nth-child(odd) .tc-right { display: block; }
+    .timeline-item:nth-child(odd) .tc-left { visibility: hidden; }
+
+    .tc-left { padding-right: 2rem; }
+    .tc-right { padding-left: 2rem; }
+
+    .tc-header {
+      padding: 1.5rem 1.75rem 1.25rem;
+      position: relative;
+    }
+    .tc-era {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      display: inline-block;
+    }
+    .tc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .tc-expand-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .tc-expand-hint svg {
+      transition: transform var(--transition);
+    }
+    .timeline-item.open .tc-expand-hint svg {
+      transform: rotate(180deg);
+    }
+
+    .tc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.4,0,0.2,1);
+      padding: 0 1.75rem;
+    }
+    .timeline-item.open .tc-body {
+      max-height: 600px;
+      padding-bottom: 1.5rem;
+    }
+
+    .tc-authors {
+      margin-bottom: 1.1rem;
+    }
+    .tc-authors h4 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .tc-authors ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .tc-authors li {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.97rem;
+      color: var(--ink-dim);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .tc-authors li::before {
+      content: '';
+      display: block;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+      margin-top: 2px;
+      opacity: 0.6;
+    }
+    .tc-work {
+      font-style: italic;
+      font-size: 0.88rem;
+      opacity: 0.7;
+    }
+    .tc-work::before {
+      content: ' \00B7  ';
+      font-style: normal;
+      opacity: 0.6;
+    }
+
+    .tc-chars {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    .tc-chars h4 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .tc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tc-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-dim);
+    }
+
+    /* Movement-specific colors */
+    .m-native .tc-header { border-top: 3px solid var(--c-native); }
+    .m-native .tc-era { background: rgba(163,112,47,0.12); color: var(--c-native); border: 1px solid rgba(163,112,47,0.3); }
+    .m-native .timeline-dot { border-color: var(--c-native); }
+    .m-native .timeline-dot:hover, .m-native.open .timeline-dot { background: var(--c-native); }
+    .m-native .timeline-dot:hover svg, .m-native.open .timeline-dot svg { stroke: #fff; }
+
+    .m-colonial .tc-header { border-top: 3px solid var(--c-colonial); }
+    .m-colonial .tc-era { background: rgba(63,102,148,0.12); color: var(--c-colonial); border: 1px solid rgba(63,102,148,0.3); }
+    .m-colonial .timeline-dot { border-color: var(--c-colonial); }
+    .m-colonial .timeline-dot:hover, .m-colonial.open .timeline-dot { background: var(--c-colonial); }
+    .m-colonial .timeline-dot:hover svg, .m-colonial.open .timeline-dot svg { stroke: #fff; }
+
+    .m-revolution .tc-header { border-top: 3px solid var(--c-revolution); }
+    .m-revolution .tc-era { background: rgba(177,69,47,0.12); color: var(--c-revolution); border: 1px solid rgba(177,69,47,0.3); }
+    .m-revolution .timeline-dot { border-color: var(--c-revolution); }
+    .m-revolution .timeline-dot:hover, .m-revolution.open .timeline-dot { background: var(--c-revolution); }
+    .m-revolution .timeline-dot:hover svg, .m-revolution.open .timeline-dot svg { stroke: #fff; }
+
+    .m-transcend .tc-header { border-top: 3px solid var(--c-transcend); }
+    .m-transcend .tc-era { background: rgba(63,125,80,0.12); color: var(--c-transcend); border: 1px solid rgba(63,125,80,0.3); }
+    .m-transcend .timeline-dot { border-color: var(--c-transcend); }
+    .m-transcend .timeline-dot:hover, .m-transcend.open .timeline-dot { background: var(--c-transcend); }
+    .m-transcend .timeline-dot:hover svg, .m-transcend.open .timeline-dot svg { stroke: #fff; }
+
+    .m-gothic .tc-header { border-top: 3px solid var(--c-gothic); }
+    .m-gothic .tc-era { background: rgba(122,79,158,0.12); color: var(--c-gothic); border: 1px solid rgba(122,79,158,0.3); }
+    .m-gothic .timeline-dot { border-color: var(--c-gothic); }
+    .m-gothic .timeline-dot:hover, .m-gothic.open .timeline-dot { background: var(--c-gothic); }
+    .m-gothic .timeline-dot:hover svg, .m-gothic.open .timeline-dot svg { stroke: #fff; }
+
+    .m-realism .tc-header { border-top: 3px solid var(--c-realism); }
+    .m-realism .tc-era { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--border); }
+    .m-realism .timeline-dot { border-color: var(--c-realism); }
+    .m-realism .timeline-dot:hover, .m-realism.open .timeline-dot { background: var(--c-realism); }
+    .m-realism .timeline-dot:hover svg, .m-realism.open .timeline-dot svg { stroke: #fff; }
+    .m-realism .timeline-card { border-color: rgba(156,107,31,0.4); }
+
+    /* ─── Why Realism Section ───────────────────────────── */
+    #realism {
+      background: var(--bg2);
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+    #realism::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(156,107,31,0.4), transparent);
+    }
+
+    .realism-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-bottom: 4rem;
+    }
+
+    .realism-feature {
+      background: linear-gradient(135deg, rgba(156,107,31,0.08) 0%, transparent 60%),
+                  var(--card);
+      border: 1px solid rgba(156,107,31,0.35);
+      border-radius: var(--radius);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .realism-feature::before {
+      content: '"';
+      position: absolute;
+      top: -1.5rem; left: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 10rem;
+      color: var(--gold);
+      opacity: 0.08;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .realism-feature p {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--ink-dim);
+      position: relative;
+    }
+    .realism-feature p + p { margin-top: 1rem; }
+    .realism-feature strong { color: var(--gold-light); font-weight: 600; }
+
+    .realism-authors {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .author-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color var(--transition);
+    }
+    .author-card:hover {
+      border-color: rgba(156,107,31,0.5);
+    }
+    .author-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+    .author-info .work {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .author-info p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ─── Conclusion Section ────────────────────────────── */
+    #conclusion {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    #conclusion::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+    #conclusion::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(156,107,31,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .conclusion-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .conclusion-body {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--ink-dim);
+    }
+    .conclusion-body p + p { margin-top: 1.2rem; }
+    .conclusion-body strong { color: var(--ink); font-weight: 600; }
+    .conclusion-body em { color: var(--gold-light); }
+
+    .conclusion-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .aside-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .aside-block h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .aside-block p,
+    .aside-block li {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.97rem;
+      color: var(--ink-dim);
+      line-height: 1.65;
+    }
+    .aside-block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .aside-block li::before {
+      content: '→ ';
+      color: var(--gold);
+    }
+
+    .final-quote {
+      margin-top: 3rem;
+      background: linear-gradient(135deg, rgba(156,107,31,0.07), transparent),
+                  var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .final-quote blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .final-quote cite {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ─── Footer ────────────────────────────────────────── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+    }
+    .footer-logo em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-dim);
+    }
+    footer p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ─── Animations ────────────────────────────────────── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      60% { transform: translateY(8px); opacity: 0.4; }
+    }
+
+    /* ─── Mobile Responsive ─────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: rgba(250,246,239,0.98); padding: 1rem; gap: 0.25rem; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .nav-burger { display: flex; }
+
+      .about-grid,
+      .realism-hero,
+      .conclusion-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .reflections-grid,
+      .choices-grid { grid-template-columns: 1fr; }
+
+      /* Timeline single column on mobile */
+      .timeline-axis { display: none; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .timeline-node { display: none; }
+      .timeline-item .tc-left,
+      .timeline-item .tc-right {
+        display: block !important;
+        visibility: visible !important;
+        padding: 0 !important;
+      }
+
+      section { padding: 4rem 1.25rem; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-meta { gap: 1.5rem; }
+
+      .flip-card-inner { min-height: 380px; }
+      .flip-card-front,
+      .flip-card-back {
+        padding: 1.5rem;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="progress-bar"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">American Lit <span>Portfolio</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#reflections">Reflections</a></li>
+      <li><a href="#choices">Choices</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#realism">Realism</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ─── Hero ─────────────────────────────────────── -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-lines">
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+        <line x1="0" y1="400" x2="1200" y2="400" stroke="#9c6b1f" stroke-width="0.5"/>
+        <line x1="600" y1="0" x2="600" y2="800" stroke="#9c6b1f" stroke-width="0.5"/>
+        <circle cx="600" cy="400" r="250" fill="none" stroke="#9c6b1f" stroke-width="0.5"/>
+        <circle cx="600" cy="400" r="150" fill="none" stroke="#9c6b1f" stroke-width="0.5"/>
+        <path d="M 200 0 L 600 400 L 1000 0" fill="none" stroke="#9c6b1f" stroke-width="0.5"/>
+        <path d="M 200 800 L 600 400 L 1000 800" fill="none" stroke="#9c6b1f" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">End-of-Year Reflection Portfolio</div>
+
+      <h1 class="hero-title">
+        American<br/><em>Literature</em><br/>Reflection
+      </h1>
+
+      <p class="hero-subtitle">
+        A journey through the voices, movements, and stories that shaped a nation,
+        from oral traditions to the printed page.
+      </p>
+
+      <div class="hero-divider">
+        <span></span>
+        <span class="hero-divider-dot"></span>
+        <span></span>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="num">6</span>
+          <span class="label">Literary Movements</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="num">400+</span>
+          <span class="label">Years of Literature</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="num">20+</span>
+          <span class="label">Major Authors</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <div class="scroll-mouse"></div>
+    </div>
+  </section>
+
+  <!-- ─── About / Introduction ──────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="section-eyebrow">Introduction</div>
+      <h2 class="section-title reveal">The Purpose of <em>This Portfolio</em></h2>
+      <p class="section-lead reveal reveal-delay-1">
+        A curated reflection on a year spent exploring the words, ideas, and movements that define American literary identity.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-text reveal reveal-delay-1">
+          <p>
+            This portfolio represents a full year of engaging with American literature, spanning from the earliest oral traditions
+            of Native peoples who arrived tens of thousands of years ago to the unflinching Realism of the late 19th century
+            that dared to show life as it truly was.
+          </p>
+          <p>
+            Literature records what the society that produced it was willing to say about itself. Each movement in this portfolio reflects a distinct chapter in the American story: the struggle for survival, the call to reason, the turn inward, the dark undercurrent, and finally the refusal to pretend.
+          </p>
+          <p>
+            By studying these voices, celebrated and long silenced alike, we gain the tools to understand not just the
+            past, but the world around us today.
+          </p>
+          <div class="about-pills">
+            <span class="pill">Native American</span>
+            <span class="pill">Colonial</span>
+            <span class="pill">Revolutionary</span>
+            <span class="pill">Transcendentalism</span>
+            <span class="pill">Gothic Romantic</span>
+            <span class="pill">Realism</span>
+          </div>
+        </div>
+
+        <div class="about-quote reveal reveal-delay-2">
+          <blockquote>
+            "Literature is the most agreeable way of ignoring life."
+          </blockquote>
+          <cite>Fernando Pessoa</cite>
+
+          <blockquote style="margin-top:2rem; font-size:1.1rem;">
+            "A reader lives a thousand lives before he dies. The man who never reads lives only one."
+          </blockquote>
+          <cite>George R.R. Martin</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ─── Required Reflections ─────────────────── -->
+  <section id="reflections">
+    <div class="container">
+      <div class="section-eyebrow">Required Reflections</div>
+      <h2 class="section-title reveal">Core <em>Questions</em></h2>
+      <p class="section-lead reveal reveal-delay-1">
+        The two foundational questions that anchor this year's literary journey.
+      </p>
+
+      <div class="reflections-grid">
+        <!-- Q1 -->
+        <div class="flip-card reveal reveal-delay-1">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="rc-number">01</div>
+              <p class="flip-eyebrow">Before reading on, ask yourself</p>
+              <p class="rc-question">What have you learned about American literature?</p>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Reveal my answer
+              </button>
+            </div>
+            <div class="flip-card-back">
+              <p class="flip-back-label">What have you learned about American literature?</p>
+              <div class="rc-answer">
+                <p>
+                  American literature is not a single story. It is many voices competing and contradicting one another across centuries. I have learned that each literary movement grew directly out of the historical
+                  moment that produced it: Colonial writers grappled with survival and faith; Revolutionary writers used the pen as
+                  a weapon for independence; Transcendentalists retreated inward to find universal truths in nature; Gothic Romantics
+                  explored the darkness lurking beneath the surface of society; and Realists stripped away illusion to confront
+                  life with honesty.
+                </p>
+                <p>
+                  I have also learned that many voices were excluded from the "official" literary canon for too long: enslaved
+                  people, women, Indigenous storytellers. Recovering those voices changes our understanding of what
+                  America has always been.
+                </p>
+              </div>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Back to question
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="flip-card reveal reveal-delay-2">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="rc-number">02</div>
+              <p class="flip-eyebrow">Then consider</p>
+              <p class="rc-question">Why is that important to know?</p>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Reveal my answer
+              </button>
+            </div>
+            <div class="flip-card-back">
+              <p class="flip-back-label">Why is that important to know?</p>
+              <div class="rc-answer">
+                <p>
+                  Understanding American literature means understanding American identity, including the contradictions it prefers not to examine. When we read Phillis Wheatley writing elegant poetry while enslaved, or Charlotte Perkins Gilman
+                  mapping the psychological toll of oppression in <em>The Yellow Wallpaper</em>, we see that literature has always
+                  been a form of resistance and testimony.
+                </p>
+                <p>
+                  Knowing this history gives us a framework for critical thinking. We learn to ask whose voice is centered in a story, and what it needs us to believe. Those habits matter long after the classroom.
+                </p>
+              </div>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Back to question
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ─── Choice Questions ───────────────────────── -->
+  <section id="choices">
+    <div class="container">
+      <div class="section-eyebrow">Personal Reflections</div>
+      <h2 class="section-title reveal">Choice <em>Questions</em></h2>
+      <p class="section-lead reveal reveal-delay-1">
+        Four personal perspectives on this year of American literature.
+      </p>
+
+      <div class="choices-grid">
+
+        <!-- Choice 1: Favorite Movement -->
+        <div class="flip-card reveal reveal-delay-1">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="choice-card-accent"></div>
+              <div class="choice-tag">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                Favorite Movement
+              </div>
+              <p class="choice-q">What was your favorite early American literary movement, and why?</p>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Reveal my answer
+              </button>
+            </div>
+            <div class="flip-card-back">
+              <div class="choice-card-accent"></div>
+              <p class="flip-back-label">What was your favorite early American literary movement, and why?</p>
+              <div class="choice-a">
+                <p>
+                  My favorite movement was <strong style="color:var(--gold-light)">Realism</strong>. Where other movements reached for the ideal (divine truth, Gothic mystery), Realism had the courage to look at ordinary life without flinching.
+                </p>
+                <p>
+                  What I love about Realism is its honesty. Writers like Mark Twain and Charlotte Perkins Gilman did not beautify poverty or racism or the systematic confinement of women. They placed those realities on the page exactly as
+                  they were and trusted readers to confront them. That felt more powerful, and more respectful of the reader,
+                  than any idealized vision.
+                </p>
+              </div>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Back to question
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Choice 2: Favorite Assignment -->
+        <div class="flip-card reveal reveal-delay-2">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="choice-card-accent"></div>
+              <div class="choice-tag">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                Favorite Task
+              </div>
+              <p class="choice-q">What was your favorite assignment or task, and why?</p>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Reveal my answer
+              </button>
+            </div>
+            <div class="flip-card-back">
+              <div class="choice-card-accent"></div>
+              <p class="flip-back-label">What was your favorite assignment or task, and why?</p>
+              <div class="choice-a">
+                <p>
+                  My favorite assignment was the close-reading analysis of Charlotte Perkins Gilman's <em>The Yellow Wallpaper</em>.
+                  It was one of the few times in a school assignment where I felt genuinely unsettled by what I was reading,
+                  and then had to figure out <em>why</em> the writing created that effect.
+                </p>
+                <p>
+                  Breaking down Gilman's use of an unreliable narrator and the way symbolic imagery escalates throughout taught me that literature can communicate truths that plain argument cannot.
+                </p>
+              </div>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Back to question
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Choice 3: Wish I Had Learned -->
+        <div class="flip-card reveal reveal-delay-3">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="choice-card-accent"></div>
+              <div class="choice-tag">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Wish I'd Learned
+              </div>
+              <p class="choice-q">What do you wish you had learned this year, and why?</p>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Reveal my answer
+              </button>
+            </div>
+            <div class="flip-card-back">
+              <div class="choice-card-accent"></div>
+              <p class="flip-back-label">What do you wish you had learned this year, and why?</p>
+              <div class="choice-a">
+                <p>
+                  I wish we had spent more time on the <strong style="color:var(--gold-light)">Harlem Renaissance</strong>, the
+                  explosion of Black artistic and intellectual life in 1920s New York. Writers like Langston Hughes,
+                  Zora Neale Hurston, and Claude McKay were doing something radical: reclaiming Black identity and joy in the
+                  face of systemic oppression.
+                </p>
+                <p>
+                  Given everything we studied about how race shaped American literature from the earliest colonial period through
+                  Realism, the Harlem Renaissance feels like the natural, triumphant continuation of that thread.
+                </p>
+              </div>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Back to question
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Choice 4: Want to Learn Next Year -->
+        <div class="flip-card reveal reveal-delay-4">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="choice-card-accent"></div>
+              <div class="choice-tag">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+                Next Year
+              </div>
+              <p class="choice-q">What do you wish to learn next year, and why?</p>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Reveal my answer
+              </button>
+            </div>
+            <div class="flip-card-back">
+              <div class="choice-card-accent"></div>
+              <p class="flip-back-label">What do you wish to learn next year, and why?</p>
+              <div class="choice-a">
+                <p>
+                  Next year I want to explore <strong style="color:var(--gold-light)">American Modernism</strong>: Hemingway's
+                  brutal economy of language, F. Scott Fitzgerald's dissection of the American Dream, John Steinbeck's empathy
+                  for the forgotten, and the Beat Generation's rejection of conformity.
+                </p>
+                <p>
+                  Having spent this year understanding the foundations, from oral tradition to Realism, I feel ready to
+                  engage with the 20th century, when American literature became both more fragmented and more globally
+                  influential. The question of what the American Dream actually means feels urgently relevant today.
+                </p>
+              </div>
+              <button class="flip-btn" type="button" onclick="flipCard(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Back to question
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ─── Literary Timeline ─────────────────────── -->
+  <section id="timeline">
+    <div class="container">
+      <div class="section-eyebrow">Interactive Timeline</div>
+      <h2 class="section-title reveal">Literary <em>Movements</em></h2>
+      <p class="section-lead reveal reveal-delay-1">
+        Click any movement card to explore its authors, works, and defining characteristics.
+      </p>
+
+      <div class="timeline-wrapper">
+        <div class="timeline-axis"></div>
+
+        <!-- 1. Native American -->
+        <div class="timeline-item m-native reveal" data-index="0">
+          <div class="tc-left">
+            <div class="timeline-card" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <div class="tc-header">
+                <span class="tc-era">Arrived 40,000 B.C. &ndash; 1600 AD</span>
+                <h3 class="tc-title">Early Native American Literature</h3>
+                <p class="tc-expand-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  Click to explore
+                </p>
+              </div>
+              <div class="tc-body">
+                <div class="tc-authors">
+                  <h4>Notable Voices</h4>
+                  <ul>
+                    <li>King Phillip</li>
+                    <li>Cherokee <span class="tc-work">Cherokee War Song</span></li>
+                    <li>Lenape <span class="tc-work">The Song of the Lenape Warriors</span></li>
+                  </ul>
+                </div>
+                <div class="tc-chars">
+                  <h4>Key Characteristics</h4>
+                  <div class="tc-tags">
+                    <span class="tc-tag">Oral storytelling traditions</span>
+                    <span class="tc-tag">Community &amp; relationships</span>
+                    <span class="tc-tag">War and survival themes</span>
+                    <span class="tc-tag">Spiritual &amp; cultural traditions</span>
+                    <span class="tc-tag">Connection to land</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-dot" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zM8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+          </div>
+          <div class="tc-right"></div>
+        </div>
+
+        <!-- 2. Colonial -->
+        <div class="timeline-item m-colonial reveal reveal-delay-1" data-index="1">
+          <div class="tc-left"></div>
+          <div class="timeline-node">
+            <div class="timeline-dot" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+            </div>
+          </div>
+          <div class="tc-right">
+            <div class="timeline-card" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <div class="tc-header">
+                <span class="tc-era">1600 &ndash; 1800</span>
+                <h3 class="tc-title">Colonial Literature</h3>
+                <p class="tc-expand-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  Click to explore
+                </p>
+              </div>
+              <div class="tc-body">
+                <div class="tc-authors">
+                  <h4>Notable Authors &amp; Works</h4>
+                  <ul>
+                    <li>Anne Bradstreet <span class="tc-work">"An Author to Her Book"</span></li>
+                    <li>Samuel Sewall <span class="tc-work">Diary</span></li>
+                    <li>Equiano</li>
+                    <li>Sarah Kemble Knight</li>
+                  </ul>
+                </div>
+                <div class="tc-chars">
+                  <h4>Key Characteristics</h4>
+                  <div class="tc-tags">
+                    <span class="tc-tag">Primarily nonfiction</span>
+                    <span class="tc-tag">Journals and diaries</span>
+                    <span class="tc-tag">Religious influence</span>
+                    <span class="tc-tag">Everyday experiences</span>
+                    <span class="tc-tag">Direct, precise language</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Revolutionary / Rationalism -->
+        <div class="timeline-item m-revolution reveal reveal-delay-2" data-index="2">
+          <div class="tc-left">
+            <div class="timeline-card" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <div class="tc-header">
+                <span class="tc-era">1750 &ndash; 1800</span>
+                <h3 class="tc-title">Revolutionary Writing &amp; Rationalism</h3>
+                <p class="tc-expand-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  Click to explore
+                </p>
+              </div>
+              <div class="tc-body">
+                <div class="tc-authors">
+                  <h4>Notable Authors &amp; Works</h4>
+                  <ul>
+                    <li>Benjamin Franklin <span class="tc-work">The Autobiography</span></li>
+                    <li>Thomas Paine <span class="tc-work">Common Sense</span></li>
+                    <li>Phillis Wheatley <span class="tc-work">Letters and Poetry</span></li>
+                    <li>Philip Freneau <span class="tc-work">Satirical Poetry</span></li>
+                  </ul>
+                </div>
+                <div class="tc-chars">
+                  <h4>Key Characteristics</h4>
+                  <div class="tc-tags">
+                    <span class="tc-tag">Logic and reason</span>
+                    <span class="tc-tag">Self-improvement</span>
+                    <span class="tc-tag">Personal responsibility</span>
+                    <span class="tc-tag">Anti-tyranny themes</span>
+                    <span class="tc-tag">Persuasive writing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-dot" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 12 8 9 11 13 14 7 17 14 20 11 21 15"/></svg>
+            </div>
+          </div>
+          <div class="tc-right"></div>
+        </div>
+
+        <!-- 4. Transcendentalism -->
+        <div class="timeline-item m-transcend reveal reveal-delay-1" data-index="3">
+          <div class="tc-left"></div>
+          <div class="timeline-node">
+            <div class="timeline-dot" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+          </div>
+          <div class="tc-right">
+            <div class="timeline-card" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <div class="tc-header">
+                <span class="tc-era">1800 &ndash; 1860</span>
+                <h3 class="tc-title">Transcendentalism</h3>
+                <p class="tc-expand-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  Click to explore
+                </p>
+              </div>
+              <div class="tc-body">
+                <div class="tc-authors">
+                  <h4>Notable Authors &amp; Works</h4>
+                  <ul>
+                    <li>Henry David Thoreau <span class="tc-work">Walden</span></li>
+                    <li>Ralph Waldo Emerson <span class="tc-work">Essays (Self-Reliance)</span></li>
+                    <li>Walt Whitman <span class="tc-work">Leaves of Grass</span></li>
+                    <li>Emily Dickinson <span class="tc-work">Complete Poems</span></li>
+                  </ul>
+                </div>
+                <div class="tc-chars">
+                  <h4>Key Characteristics</h4>
+                  <div class="tc-tags">
+                    <span class="tc-tag">Nature &amp; personal growth</span>
+                    <span class="tc-tag">Individuality</span>
+                    <span class="tc-tag">Self-reliance</span>
+                    <span class="tc-tag">Independent thinking</span>
+                    <span class="tc-tag">Truth through experience</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Gothic Romantic -->
+        <div class="timeline-item m-gothic reveal reveal-delay-2" data-index="4">
+          <div class="tc-left">
+            <div class="timeline-card" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <div class="tc-header">
+                <span class="tc-era">1800 &ndash; 1860</span>
+                <h3 class="tc-title">Gothic Romantic Literature</h3>
+                <p class="tc-expand-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  Click to explore
+                </p>
+              </div>
+              <div class="tc-body">
+                <div class="tc-authors">
+                  <h4>Notable Authors &amp; Works</h4>
+                  <ul>
+                    <li>Washington Irving <span class="tc-work">The Legend of Sleepy Hollow</span></li>
+                    <li>Edgar Allan Poe <span class="tc-work">The Tell-Tale Heart</span></li>
+                    <li>Nathaniel Hawthorne <span class="tc-work">The Scarlet Letter</span></li>
+                  </ul>
+                </div>
+                <div class="tc-chars">
+                  <h4>Key Characteristics</h4>
+                  <div class="tc-tags">
+                    <span class="tc-tag">Dark atmosphere</span>
+                    <span class="tc-tag">Mystery &amp; suspense</span>
+                    <span class="tc-tag">Supernatural elements</span>
+                    <span class="tc-tag">Internal conflict</span>
+                    <span class="tc-tag">Unreliable narrators</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-dot" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+          </div>
+          <div class="tc-right"></div>
+        </div>
+
+        <!-- 6. Realism -->
+        <div class="timeline-item m-realism reveal reveal-delay-1" data-index="5">
+          <div class="tc-left"></div>
+          <div class="timeline-node">
+            <div class="timeline-dot" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+          </div>
+          <div class="tc-right">
+            <div class="timeline-card" onclick="toggleTimeline(this.closest('.timeline-item'))">
+              <div class="tc-header">
+                <span class="tc-era">1850 &ndash; 1900</span>
+                <h3 class="tc-title">Realism</h3>
+                <p class="tc-expand-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  Click to explore
+                </p>
+              </div>
+              <div class="tc-body">
+                <div class="tc-authors">
+                  <h4>Notable Authors &amp; Works</h4>
+                  <ul>
+                    <li>Mark Twain <span class="tc-work">The Adventures of Huckleberry Finn</span></li>
+                    <li>Harriet Beecher Stowe <span class="tc-work">Uncle Tom's Cabin</span></li>
+                    <li>Charlotte Perkins Gilman <span class="tc-work">The Yellow Wallpaper</span></li>
+                    <li>Stephen Crane <span class="tc-work">The Red Badge of Courage</span></li>
+                  </ul>
+                </div>
+                <div class="tc-chars">
+                  <h4>Key Characteristics</h4>
+                  <div class="tc-tags">
+                    <span class="tc-tag">Depicts life realistically</span>
+                    <span class="tc-tag">Psychological depth</span>
+                    <span class="tc-tag">Environmental influence</span>
+                    <span class="tc-tag">Realistic outcomes</span>
+                    <span class="tc-tag">Focus on ordinary life</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end timeline-wrapper -->
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ─── Why Realism Section ──────────────────── -->
+  <section id="realism">
+    <div class="container">
+      <div class="section-eyebrow">Favorite Movement</div>
+      <h2 class="section-title reveal">Why <em>Realism</em> Stands Apart</h2>
+
+      <div class="realism-hero">
+        <div class="realism-feature reveal">
+          <p>
+            Realism emerged in the second half of the 19th century as a direct response to Romanticism and its tendency
+            to idealize human experience. While Gothic writers explored supernatural terror and Transcendentalists celebrated
+            spiritual elevation, Realists looked squarely at the world as it was, with all its inequality and moral complexity.
+          </p>
+          <p>
+            What makes Realism my favorite movement is precisely this refusal to look away. Mark Twain used the voice of a child floating down the Mississippi to expose the grotesque absurdity of slavery. Harriet Beecher Stowe forced her white readers to see the humanity of enslaved people at a time when most preferred not to. Charlotte Perkins Gilman mapped a woman's mental disintegration with such clinical precision that the reader cannot dismiss it as mere hysteria. That was entirely the point.
+          </p>
+          <p>
+            Realism trusts the reader. It does not tell you what to feel or what lesson to take away. It presents
+            <em>reality with craft and intention</em> and lets the weight of the truth do the work. That is what I believe
+            literature at its best can do.
+          </p>
+        </div>
+
+        <div class="realism-authors reveal reveal-delay-1">
+          <div class="author-card">
+            <div class="author-info">
+              <h4>Mark Twain</h4>
+              <p class="work">The Adventures of Huckleberry Finn</p>
+              <p>Used vernacular dialect and a child's perspective to expose racism and moral hypocrisy with devastating irony.</p>
+            </div>
+          </div>
+          <div class="author-card">
+            <div class="author-info">
+              <h4>Harriet Beecher Stowe</h4>
+              <p class="work">Uncle Tom's Cabin (1852)</p>
+              <p>Humanized the enslaved in a way that changed public opinion and helped catalyze the Civil War.</p>
+            </div>
+          </div>
+          <div class="author-card">
+            <div class="author-info">
+              <h4>Charlotte Perkins Gilman</h4>
+              <p class="work">The Yellow Wallpaper (1892)</p>
+              <p>A masterclass in unreliable narration; exposes how medical authority and domestic confinement destroy women's minds.</p>
+            </div>
+          </div>
+          <div class="author-card">
+            <div class="author-info">
+              <h4>Stephen Crane</h4>
+              <p class="work">The Red Badge of Courage</p>
+              <p>Stripped war of its glory, depicting the psychological chaos and cowardice behind heroic mythology.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ─── Conclusion Section ────────────────────── -->
+  <section id="conclusion">
+    <div class="container">
+      <div class="section-eyebrow">Concluding Reflection</div>
+      <h2 class="section-title reveal">Literature as a <em>Mirror of America</em></h2>
+      <p class="section-lead reveal reveal-delay-1">
+        Each movement in this timeline is a snapshot of a nation in transition, and a reminder of why reading still matters.
+      </p>
+
+      <div class="conclusion-grid">
+        <div>
+          <div class="conclusion-body reveal">
+            <p>
+              American literature covers a long stretch of time, from the oral traditions of the earliest Native peoples
+              to the sharply observed Realist novels. Looking back across that span, one pattern stands
+              out: every major movement was also a response to crisis.
+            </p>
+            <p>
+              Colonial writers processed the terror of displacement and mortality through religious devotion. Revolutionary
+              writers forged a new national identity from Enlightenment reason. Transcendentalists turned inward when
+              industrialization threatened to hollow out the spirit of the individual. Gothic Romantics gave shape to the
+              nation's repressed anxieties: guilt and the supernatural. And Realists refused to let the
+              comfortable fictions of progress obscure the very real suffering beneath them.
+            </p>
+            <p>
+              Literature does not just reflect society. It shapes it. Stowe's novel hardened Northern resolve against slavery. Twain's satire did the same for racial hypocrisy, using humor where argument would have failed. Gilman mapped the psychology of women's confinement so precisely that readers decades later were still drawing on her work. These were interventions, not merely stories.
+            </p>
+            <p>
+              Studying American literature means learning to read culture: to see the assumptions embedded in how stories are told and whose voices are centered or excluded. That skill is not just academic. In a world saturated with competing narratives, the person who can read a story critically is the person who cannot easily be manipulated.
+            </p>
+            <p>
+              That is the most important thing this year has taught me about literature. It is not an artifact of the past.
+              It is a living tool for building empathy and resisting easy manipulation.
+            </p>
+          </div>
+
+          <div class="final-quote reveal reveal-delay-2">
+            <blockquote>
+              "There is no greater agony than bearing an untold story inside you."
+            </blockquote>
+            <cite>Maya Angelou</cite>
+          </div>
+        </div>
+
+        <div class="conclusion-aside reveal reveal-delay-2">
+          <div class="aside-block">
+            <h4>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Key Takeaways
+            </h4>
+            <ul>
+              <li>Literature is inseparable from history</li>
+              <li>Every movement reflects a crisis or turning point</li>
+              <li>Silenced voices change how we read the whole story</li>
+              <li>Realism's honesty is still radical today</li>
+              <li>Reading builds critical thinking</li>
+            </ul>
+          </div>
+
+          <div class="aside-block">
+            <h4>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Movements Studied
+            </h4>
+            <ul>
+              <li>Early Native American Literature</li>
+              <li>Colonial Literature</li>
+              <li>Revolutionary &amp; Rationalism</li>
+              <li>Transcendentalism</li>
+              <li>Gothic Romantic Literature</li>
+              <li>Realism</li>
+            </ul>
+          </div>
+
+          <div class="aside-block">
+            <h4>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+              Looking Ahead
+            </h4>
+            <p>
+              The story of American literature does not end in 1900. Modernism, the Harlem Renaissance, Beat Poetry,
+              and Contemporary voices await, each continuing the conversation this year began.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────── -->
+  <footer>
+    <p class="footer-logo">American Literature <em>Reflection Portfolio</em></p>
+    <p>End-of-Year Portfolio &nbsp;·&nbsp; American Literature &nbsp;·&nbsp; 2025&ndash;2026</p>
+  </footer>
+
+  <!-- ─── JavaScript ────────────────────────────── -->
+  <script>
+    // Scroll progress bar
+    const progressBar = document.getElementById('progress-bar');
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+    }
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    function updateNav() {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }
+
+    // Active nav link
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    function updateActiveLink() {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      updateProgress();
+      updateNav();
+      updateActiveLink();
+    }, { passive: true });
+
+    // Mobile burger menu
+    const burger = document.getElementById('burger');
+    const navLinksEl = document.getElementById('nav-links');
+    burger.addEventListener('click', () => {
+      navLinksEl.classList.toggle('open');
+      burger.classList.toggle('open');
+    });
+
+    // Close nav on link click (mobile)
+    navLinks.forEach(a => a.addEventListener('click', () => {
+      navLinksEl.classList.remove('open');
+    }));
+
+    // Intersection Observer for scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Timeline card toggle
+    function toggleTimeline(item) {
+      const isOpen = item.classList.contains('open');
+      // Close all others
+      document.querySelectorAll('.timeline-item.open').forEach(el => {
+        if (el !== item) el.classList.remove('open');
+      });
+      item.classList.toggle('open', !isOpen);
+    }
+
+    // Flip card toggle
+    function flipCard(btn) {
+      btn.closest('.flip-card').classList.toggle('flipped');
+    }
+  </script>
+</body>
+</html>
